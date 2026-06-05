@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>夢幻歡樂世界 - 營業時間</title>
+<style type="text/css">
+	/* style.css */
+:root {
+    --primary-color: #FF6B35;   /* 活力橘 */
+    --secondary-color: #FFB627; /* 歡樂黃 */
+    --bg-color: #EBF4F6;        /* 清新粉藍 */
+    --dark-color: #1A365D;      /* 深邃藍 */
+    --white: #FFFFFF;
+    --gray: #666666;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif, "Microsoft JhengHei";
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--dark-color);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: var(--white);
+    text-align: center;
+    padding: 2rem 1rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+/* 導覽列 */
+nav {
+    background-color: var(--dark-color);
+    display: flex;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav a {
+    color: var(--white);
+    padding: 1rem 1.5rem;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+nav a:hover, nav a.active {
+    background-color: var(--primary-color);
+}
+
+/* 主要內容區 */
+.container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    flex: 1;
+    width: 100%;
+}
+
+section {
+    background-color: var(--white);
+    border-radius: 15px;
+    padding: 2.5rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+section h2 {
+    color: var(--primary-color);
+    border-bottom: 3px solid var(--secondary-color);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+    display: inline-block;
+}
+
+/* 卡片排版 */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.card {
+    background-color: #f9f9f9;
+    border-left: 5px solid var(--primary-color);
+    padding: 1.5rem;
+    border-radius: 0 10px 10px 0;
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    margin-bottom: 0.5rem;
+    color: var(--dark-color);
+}
+
+/* 表格通用樣式 */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    background-color: var(--white);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background-color: var(--dark-color);
+    color: var(--white);
+    font-weight: bold;
+}
+
+tr:hover {
+    background-color: #f5f9ff;
+}
+
+.price {
+    color: var(--primary-color);
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.notice {
+    background-color: #FFF3CD;
+    border-left: 5px solid var(--secondary-color);
+    padding: 1rem;
+    margin-top: 1.5rem;
+    border-radius: 5px;
+}
+
+.map-placeholder {
+    background-color: #e2e8f0;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    border: 2px dashed #cbd5e1;
+    color: var(--gray);
+    font-weight: bold;
+    margin-bottom: 2rem;
+}
+
+footer {
+    background-color: var(--dark-color);
+    color: var(--white);
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: auto;
+}
+
+/* RWD 手機版切換 */
+@media (max-width: 768px) {
+    nav { flex-direction: column; text-align: center; }
+    table, thead, tbody, th, td, tr { display: block; }
+    th { position: absolute; top: -9999px; left: -9999px; }
+    tr { border: 1px solid #ccc; margin-bottom: 1rem; padding: 0.5rem; }
+    td { border: none; border-bottom: 1px solid #eee; position: relative; padding-left: 50%; }
+    td:before { position: absolute; top: 10px; left: 10px; width: 45%; font-weight: bold; color: var(--primary-color); }
+    
+    .t-ticket td:nth-of-type(1):before { content: "票種"; }
+    .t-ticket td:nth-of-type(2):before { content: "票價"; }
+    .t-ticket td:nth-of-type(3):before { content: "說明"; }
+    .t-time td:nth-of-type(1):before { content: "場域"; }
+    .t-time td:nth-of-type(2):before { content: "平日時間"; }
+    .t-time td:nth-of-type(3):before { content: "假日時間"; }
+    .t-show td:nth-of-type(1):before { content: "時間"; }
+    .t-show td:nth-of-type(2):before { content: "節目"; }
+    .t-show td:nth-of-type(3):before { content: "地點"; }
+}
+</style>
+</head>
+<body>
+    <header>
+        <h1>⏰ 開放時間查詢</h1>
+        <p>規劃您的完美行程，玩遍每個精彩角落</p>
+    </header>
+    <nav>
+        <a href="index.html" >園區介紹與消息</a>
+        <a href="Home2.html">票價資訊</a>
+        <a href="Home3.html"class="active">營業時間</a>
+        <a href="Home4.html">演出節目表</a>
+        <a href="Home5.html">園區導覽</a>
+    </nav>
+    <div class="container">
+        <section>
+            <h2>📅 各場域營業時間</h2>
+            <table class="t-time">
+                <thead>
+                    <tr><th>場域</th><th>平日營業時間</th><th>假日營業時間</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><b>主題樂園主園區</b></td><td>09:00 - 17:00</td><td>09:00 - 20:00</td></tr>
+                    <tr><td><b>水上樂園區</b></td><td>10:00 - 16:30</td><td>09:30 - 18:00</td></tr>
+                    <tr><td><b>美食商店街</b></td><td>11:00 - 19:00</td><td>10:30 - 21:00</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </div>
+    <footer><p>&copy; 2026 夢幻歡樂世界</p></footer>
+</body>
+</html>
